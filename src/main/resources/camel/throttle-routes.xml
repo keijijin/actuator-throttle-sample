@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns="http://camel.apache.org/schema/spring">
+    <route id="orders-route">
+        <from uri="direct:orders"/>
+        <throttle id="orders-throttle" timePeriodMillis="{{throttle.orders.periodMillis}}">
+            <simple>{{throttle.orders.maxRequests}}</simple>
+        </throttle>
+        <log message="orders route invoked"/>
+    </route>
+
+    <route id="payments-route">
+        <from uri="direct:payments"/>
+        <throttle id="payments-throttle" timePeriodMillis="{{throttle.payments.periodMillis}}">
+            <simple>{{throttle.payments.maxRequests}}</simple>
+        </throttle>
+        <log message="payments route invoked"/>
+    </route>
+</routes>
